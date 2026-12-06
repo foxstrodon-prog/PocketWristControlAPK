@@ -2,39 +2,36 @@
 
 Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus peer-to-peer **Wi-Fi App Link** control between your Android devices.
 
-- **Latest Android APK (`v0.0.1.005`):** [`PocketWristControl-direct-v0.0.1.005.apk`](apk/PocketWristControl-direct-v0.0.1.005.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
+- **Latest Android APK (`v0.0.1.006`):** [`PocketWristControl-direct-v0.0.1.006.apk`](apk/PocketWristControl-direct-v0.0.1.006.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
 - **Source Code Repository:** [foxstrodon-prog/PhoneWatchControl](https://github.com/foxstrodon-prog/PhoneWatchControl)
 
 ---
 
-## What's New in Version 0.0.1.005 (Build #5)
+## What's New in Version 0.0.1.006 (Build #6)
 
-### Zero Background Hijacking, Launch Stability & Safer Bluetooth Lifecycle
-- **Idle-First Lobby:** Opening the app no longer auto-registers Bluetooth HID, renames your device's Bluetooth adapter, forces background keep-alive on watches, or auto-connects to paired devices. Bluetooth HID only starts when you choose Bluetooth mode and tap a host.
-- **Audio & Peripheral Filtering:** Headphones, earbuds, speakers, wearables, and health/imaging accessories are hidden from the Bluetooth host list by default (with an optional `"Show hidden accessories"` toggle), and phone/watch entries recommend **Wi-Fi App Link** so your watch-phone Bluetooth link stays clear.
-- **Strict Teardown:** Turning off Bluetooth, swiping the app away, or leaving the app when persistent mode is off tears down all active Bluetooth HID and Wi-Fi sessions cleanly.
-- **Release Stability & Android 17 Discovery Fix:** Switched from partial R8 package-scope shrinking to full R8 optimization (fixing a startup `IllegalAccessError` crash) and guarded `NsdManager` discovery on Android 17+ so silent UDP discovery runs without popping a system picker dialog.
+### Task-Swipe-Proof Wi-Fi Host & Zero-Accidental-Disconnect Persistent Mode
+- **Background & Recents Survival on Phone Hosts:** `Receive Wi-Fi Control (Host Mode)` is now persisted (`wifiHostEnabled`) and anchored to a `START_STICKY` foreground service, a `WIFI_MODE_FULL_LOW_LATENCY` `WifiLock`, and `RemoteControlAccessibilityService`. You can freely switch apps or swipe Pocket Control away from Recents to control other phone apps without severing the Wi-Fi link.
+- **Intentional-Only Disconnect Contract:** Swiping away, pressing Back/Home, or letting the screen sleep never kills a persistent session. Disconnect cleanly (`Packet.Bye`) from the notification shade **Disconnect** action, the Phone Lobby **Disconnect Controller** button, or the Watch Pause Menu (**Disconnect & Exit** / **Switch Device**).
+- **Heartbeat & Seamless Auto-Reconnect:** Added 5s/12s TCP `Ping`/`Pong` keep-alives and automatic exponential backoff reconnection (`400ms`–`3s`) with a subtle `"Reconnecting to <Host>…"` pill—never kicking you out of the trackpad or re-prompting for a PIN on momentary Wi-Fi drops.
 
-### Soft Keyboard Default, Swipe + Backspace & Caps-Lock Fix
-- **Soft Keyboard by Default:** `System` soft keyboard is now the default input mode, paired with a **docked companion action strip** (hold-to-repeat `⌫`, `↵`, `🎤`, `⚙`, and `✕`).
-- **IME Backspace Remap & Swipe Deletion Fix:** The soft keyboard's bottom-right action button now sends **Backspace** (instead of Enter/Send) by default without closing the keyboard, and fixed composing-region tracking + `'a'`-seeded phantom buffers allow deleting swiped words cleanly on Gboard and Samsung Keyboard.
-- **Custom Keyboard Caps-Lock Fix:** Fixed lowercase letter HID mapping and added live shift/caps-aware keycap rendering so the custom keyboard no longer starts stuck in ALL CAPS.
+### 2-Minute Sleep Default & Smooth AMOLED Sleep Transition
+- **2-Minute Inactivity Timeout:** Lowered the default idle sleep timeout from 5 minutes to **2 minutes** (`1 min`, `2 min`, `5 min`, `10 min`, `30 min`, `Never`), configurable from both Lobby Settings and the in-session Pause Menu.
+- **Brightness-Flash Fix:** Fixed the `idleExpired` brightness override bug that briefly flashed the screen to full brightness right as idle sleep engaged; the display now stays dimmed over a pure `#000000` sleep canvas, releases held keys/buttons, clears `FLAG_KEEP_SCREEN_ON`, and wakes cleanly on tap without dropping your session.
 
-### 10 Ergonomic Custom Keyboard Styles & Trackpad Upgrades
-- **10 Comfortable Themes:** Choose from `OLED Classic`, `Material Pill`, `Nordic Slate`, `Midnight Neon`, `Warm Paper`, `Solarized Dark`, `Emerald Matrix`, `Sunset Coral`, `Watch High-Contrast`, and `Split Ergonomic` (for wide landscape screens) in Settings or the live `🎨 Style` chip.
-- **Double-Tap Drag + Multi-Touch Scroll:** Added instant drag latching (`140ms`), **2nd-finger scroll while holding a drag** (keeps left button latched even after the 2nd finger lifts), and **single-finger edge auto-scroll** while dragging.
+### Wear OS Wi-Fi Discovery & Unified Linked Devices Memory
+- **Forced Wear Wi-Fi Transport (`WifiNetworkHelper`):** Acquires `TRANSPORT_WIFI` directly on Wear OS watches so Wi-Fi App Link works reliably even when Bluetooth tethering/BLE is active, and displays your local Wi-Fi IP(s) right on the Lobby screen.
+- **Linked Devices Memory & Deduplication:** Automatically merges mDNS, UDP, and Manual IP endpoints under each device's canonical `wifiDeviceId`, showing **Linked Devices** (`● Online` / `○ Last seen at <IP>` + **Unlink**) above **Other Nearby Devices**, plus subnet-assisted Manual IP entry and Wear Data Layer Wi-Fi endpoint sync (`direct` flavor).
 
-### 0-Nit Pure-Black AMOLED Stealth Sleep & Universal Settings
-- **0-Nit Stealth Sleep:** Toggling **Sleep Trackpad** in the menu dims the screen to `0.001f` over a pure `#000000` AMOLED black overlay while keeping the trackpad live and fading the wake pill after 5 seconds.
-- **Universal Settings Access:** Added `⚙ Settings` directly on the Lobby screen and a subtle `⚙` corner pill on the trackpad.
-
-### Peer-to-Peer Wi-Fi App Link (Watch ↔ Phone / Phone ↔ Phone)
-- **Controller & Host Receiver Modes:** Connect over LAN, hotspot, or manual IP (`TCP 45820` + dual mDNS/UDP `45821` discovery) using a 4-digit PIN, manual approval, and 256-bit reconnect trust tokens.
-- **Accessibility Host Control:** Enables live cursor overlay, drags, scrolling, media/volume control, and focused text input on the target Android device without Bluetooth HID.
+### PC-Free Wireless Debugging Phone-to-Watch Installer (`direct` Flavor)
+- **Install & Update Your Watch Without a Computer:** When a paired Wear OS watch does not yet have Wrist Control installed, tap **Install to Watch (Wireless Debugging)** directly in the Phone app. Uses native TLS 1.3 + `SPAKE2` (`Ed25519` + AES-128-GCM) pairing, ADB Sync transfer with live progress, `pm install -r -g`, `appops` `REQUEST_INSTALL_PACKAGES` grant, and auto-launch.
+- **Play Store Purity Preserved:** All Wireless Debugging pairing, ADB installer code, and Conscrypt TLS dependencies are strictly isolated to `app/src/direct/`; the `store` flavor remains 100% free of `REQUEST_INSTALL_PACKAGES`, updater logic, Wearable relay, and ADB tooling.
 
 ---
 
 ## Recent Patch History
+
+### Version 0.0.1.005 (Build #5)
+- **Idle-First Lobby, 10 Custom Keyboard Themes, IME Backspace Fix & Wi-Fi App Link:** Removed background Bluetooth auto-registration/renaming, added audio/peripheral filtering, remapped system keyboard IME action to Backspace with a docked companion strip, added 10 custom keyboard themes + 0-nit Stealth Sleep, and introduced Android-to-Android Wi-Fi App Link.
 
 ### Version 0.0.1.004 (Build #4)
 - **Dual-Repo Direct Auto-Updater & Hardened Watch Relay:** Added `ETag` conditional update checks (`HTTP 304`), `/releases` fallback, SHA-256 certificate verification before `PackageInstaller`, and an adaptive Patch Notes & Update Progress modal.
@@ -42,25 +39,16 @@ Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **w
 ### Version 0.0.1.003 (Build #3)
 - **Watch Caps Lock, Natural Scroll & Media Keys:** Added a Caps Lock key on the watch keyboard, enabled natural scrolling by default, rewrote the HID media consumer descriptor, added notification shade pinning on phones, and added Wearable relay discovery fallback.
 
-### Version 0.0.1.002 (Build #2)
-- **Phone-to-Watch Update Relay:** Added the Wearable Data Layer relay (`direct` flavor) so a phone can send its signed APK directly to a paired Wear OS watch for silent in-place `PackageInstaller` updates (`appops` `REQUEST_INSTALL_PACKAGES`).
-
 ---
 
-## Installation & Watch Update Relay
+## Installation & Watch Setup
 
 ### Phone (`Pocket Control`)
-1. Download [`PocketWristControl-direct-v0.0.1.005.apk`](apk/PocketWristControl-direct-v0.0.1.005.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
+1. Download [`PocketWristControl-direct-v0.0.1.006.apk`](apk/PocketWristControl-direct-v0.0.1.006.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
 2. Allow **Install unknown apps** when prompted and install the APK.
-3. Future updates (`v0.0.1.006+`) appear automatically on the home screen banner or under **Settings → Check for updates**.
+3. Future updates appear automatically on the home screen banner or under **Settings → Check for updates**.
 
-### Watch (`Wrist Control` — First-Time ADB Setup)
-1. Enable **Developer options → ADB debugging & Wireless debugging** on your Wear OS watch.
-2. Install once from a computer:
-   ```bash
-   adb pair <ip>:<pairing-port>
-   adb connect <ip>:<port>
-   adb install -r PocketWristControl-direct-v0.0.1.005.apk
-   adb shell appops set com.foxstrodon.wristcontrol REQUEST_INSTALL_PACKAGES allow
-   ```
-3. For future updates, install the newer `direct` APK on your phone, open **Pocket Control**, and tap **Send this app** on the **Update your watch** card.
+### Watch (`Wrist Control` — PC-Free via Phone or Optional Computer ADB)
+1. Enable **Developer options → ADB debugging & Wireless debugging** on your Wear OS watch (on the same Wi-Fi network as your phone).
+2. Open **Pocket Control** on your phone and tap **Install to Watch (Wireless Debugging)** on the Watch Relay card to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.006.apk`.)*
+3. For future updates, install the newer `direct` APK on your phone and tap **Send this app** on the **Update your watch** card.
