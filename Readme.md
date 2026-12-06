@@ -9,10 +9,11 @@ Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **w
 
 ## What's New in Version 0.0.1.005 (Build #5)
 
-### Zero Background Hijacking & Safer Bluetooth Lifecycle
+### Zero Background Hijacking, Launch Stability & Safer Bluetooth Lifecycle
 - **Idle-First Lobby:** Opening the app no longer auto-registers Bluetooth HID, renames your device's Bluetooth adapter, forces background keep-alive on watches, or auto-connects to paired devices. Bluetooth HID only starts when you choose Bluetooth mode and tap a host.
 - **Audio & Peripheral Filtering:** Headphones, earbuds, speakers, wearables, and health/imaging accessories are hidden from the Bluetooth host list by default (with an optional `"Show hidden accessories"` toggle), and phone/watch entries recommend **Wi-Fi App Link** so your watch-phone Bluetooth link stays clear.
 - **Strict Teardown:** Turning off Bluetooth, swiping the app away, or leaving the app when persistent mode is off tears down all active Bluetooth HID and Wi-Fi sessions cleanly.
+- **Release Stability & Android 17 Discovery Fix:** Switched from partial R8 package-scope shrinking to full R8 optimization (fixing a startup `IllegalAccessError` crash) and guarded `NsdManager` discovery on Android 17+ so silent UDP discovery runs without popping a system picker dialog.
 
 ### Soft Keyboard Default, Swipe + Backspace & Caps-Lock Fix
 - **Soft Keyboard by Default:** `System` soft keyboard is now the default input mode, paired with a **docked companion action strip** (hold-to-repeat `⌫`, `↵`, `🎤`, `⚙`, and `✕`).
