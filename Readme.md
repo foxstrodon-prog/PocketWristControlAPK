@@ -2,27 +2,30 @@
 
 Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus a **bidirectional Wi-Fi Device Link & Symmetric Tandem Bluetooth Bridge**.
 
-- **Latest Android APK (`v0.0.1.009`):** [PocketWristControl-direct-v0.0.1.009.apk](apk/PocketWristControl-direct-v0.0.1.009.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
+- **Latest Android APK (`v0.0.1.010`):** [PocketWristControl-direct-v0.0.1.010.apk](apk/PocketWristControl-direct-v0.0.1.010.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
 - **Source Code Repository:** [foxstrodon-prog/PhoneWatchControl](https://github.com/foxstrodon-prog/PhoneWatchControl)
 
 ---
 
-## 🚀 What's New in Version 0.0.1.009 (Build #9)
+## 🚀 What's New in Version 0.0.1.010 (Build #10)
 
-⚡ **Remote Display Wake, Maintainable Device Links, Per-Link Mouse Controls & Multi-Device Stability**
-- **Reliable Remote Mouse Display Wake & Keep-Awake:**
-  - Touching down on the trackpad after idle wakes a sleeping target device over both **Wi-Fi Device Link** and **Bluetooth HID** (via a net-zero `+1`/`-1` motion pulse).
-  - While controlling an Android host over Wi-Fi (`LOCAL_OS`), the remote cursor keeps the target display awake and clears keep-awake on idle fade; touching your local trackpad also prevents dimming until your idle timeout expires.
-  - **Pocket-Safe Tandem Bridge:** While bridging `Watch ↔ Phone ↔ BT TV`, remote input never wakes a pocketed bridge phone's screen.
-- **Maintainable Saved Links & Live Mouse Gating:**
-  - Manage saved **Linked Devices** directly from both the main **Wi-Fi Device Link** card and **Settings → Connections & Device Tools**: **Pause/Resume** a link without unlinking, toggle **Mouse Control** per device live mid-session, **Rename** devices with persistent aliases, **Connect / Disconnect**, or **Unlink**.
-  - Added **Allow mouse control on this device** in Settings and **Companion mouse control** in the Pause Menu (plus a `Mouse Off` HUD badge) to mute local cursor injection without disabling System Accessibility or breaking Tandem Bluetooth HID bridging.
-- **Multi-Device Contention & Kick-Loop Prevention:**
-  - Incoming Wi-Fi connections inspect peer identity before disturbing an active session—rejecting paused links or competing third devices cleanly with automatic reconnect cooldown and deterministic dual-socket tie-breaking.
+🎯 **Precision Companion Clicks, Many-to-One Multi-Device Control & Ergonomic Keyboard**
+- **Bluetooth-Grade Companion Pad Clicks & Zero-Offset Pointer:**
+  - Ordered discrete-button queue ensures single-tap and double-tap clicks are never swallowed over Wi-Fi Device Link, paired with non-canceling Accessibility tap/drag gestures, cached display bounds, native-speed cursor sensitivity, and hold-to-repeat editing keys (`BACKSPACE`, `DELETE`, `LEFT`, `RIGHT`).
+  - Cutout-aware Accessibility overlay renders a `17dp` dark native-style arrow cursor whose tip aligns accurately with tap coordinates across status bars and display cutouts.
+- **Directed Multi-Device Fan-In (Up to 4 Controllers) & Mutual Control Lockout:**
+  - Link up to **4 simultaneous controllers** to one target (`Phone + Watch -> Tablet`, or `Phone + Watch -> Bridge -> Bluetooth TV/PC`) cleanly across both local OS and Bluetooth HID Tandem modes.
+  - Enforces hard mutual-control lockout (`"Controlling this device"` badge and server handshake protection) so two devices never enter a reciprocal control loop, with live **"Controlled by ..."** status and per-controller or **Disconnect All** actions.
+- **Ergonomic Phone & Watch Keyboard Overhaul:**
+  - Lowered phone QWERTY keys into the lower half (`>= 52%` screen height) below a centered trackpad peephole and top Hero Row (`🎤` Voice, arrows, `⌫ Bksp`), with `FN` reachable in both orientations.
+  - Expanded round-watch layout fill (`88%` diameter), symmetric Hero `🎤` / `⌫` flanking the centered peephole, and compact 4-row typing keys in the lower semicircle.
 
 ---
 
 ## 📦 Recent Patch History
+
+### Version 0.0.1.009 (Build #9)
+- **Remote Display Wake, Maintainable Device Links, Per-Link Mouse Controls & Multi-Device Stability:** Added net-zero HID/Wi-Fi display wake & `FLAG_KEEP_SCREEN_ON` cursor guard, live per-link Pause/Resume/Rename/Mouse-Control switches, host `Allow mouse control on this device` toggle, and peer contention guards.
 
 ### Version 0.0.1.008 (Build #8)
 - **Redesigned Main Lobby, Anti-Watch-Hijack Guard, Zero Screen Dimming & Round-Watch Polish:** Made Bluetooth HID the primary hero card, grouped Settings into 4 cards, blocked unsolicited watch BT hijacks on phones, removed screen brightness dimming overrides, and rebuilt dialogs for `145dp` round watches.
@@ -30,19 +33,16 @@ Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **w
 ### Version 0.0.1.007 (Build #7)
 - **Unified Brand Icon, Persistent Bidirectional Companion Link & Symmetric Tandem Bluetooth Bridge:** Added unified mobile/watch adaptive icon, full-duplex `TCP 45820` link with one-tap `[Approve]` pairing and RTT badge, symmetric `Watch ↔ Phone ↔ BT TV` simultaneous Tandem co-control (`TandemInputArbiter` + `HidAsciiKeymap`), Link Readiness card, and scoped disconnects.
 
-### Version 0.0.1.006 (Build #6)
-- **Task-Swipe-Proof Wi-Fi Host, 2-Minute Idle Default & Wireless Watch Installer:** Persisted Wi-Fi Host Mode across Recents swipes, added heartbeat auto-reconnect, lowered default idle keep-awake timeout to 2 minutes, added Wear `TRANSPORT_WIFI` + Linked Devices deduplication, and added PC-free Wireless Debugging watch installation (`direct` flavor).
-
 ---
 
 ## 📲 Installation & Watch Setup
 
 ### Phone (`Pocket Control`)
-1. Download [PocketWristControl-direct-v0.0.1.009.apk](apk/PocketWristControl-direct-v0.0.1.009.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
+1. Download [PocketWristControl-direct-v0.0.1.010.apk](apk/PocketWristControl-direct-v0.0.1.010.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
 2. Allow **Install unknown apps** when prompted and install the APK.
 3. Future updates appear automatically on the home screen banner or under **Settings → Updates & About → Check for updates**.
 
 ### Watch (`Wrist Control` — PC-Free via Phone or Optional Computer ADB)
 1. Enable **Developer options → ADB debugging & Wireless debugging** on your Wear OS watch (on the same Wi-Fi network as your phone).
-2. Open **Pocket Control** on your phone, open **Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.009.apk`.)*
+2. Open **Pocket Control** on your phone, open **Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.010.apk`.)*
 3. For future updates, install the newer `direct` APK on your phone and tap **Send this app** on the **Watch Install & Updates** card in Settings.
