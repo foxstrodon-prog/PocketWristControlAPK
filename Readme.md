@@ -1,48 +1,49 @@
 # Pocket Control / Wrist Control – Patch Notes & APK Releases
 
-Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus a **bidirectional Wi-Fi Companion Link & Symmetric Tandem Bluetooth Bridge**.
+Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus a **bidirectional Wi-Fi Device Link & Symmetric Tandem Bluetooth Bridge**.
 
-- **Latest Android APK (`v0.0.1.007`):** [PocketWristControl-direct-v0.0.1.007.apk](apk/PocketWristControl-direct-v0.0.1.007.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
+- **Latest Android APK (`v0.0.1.008`):** [PocketWristControl-direct-v0.0.1.008.apk](apk/PocketWristControl-direct-v0.0.1.008.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
 - **Source Code Repository:** [foxstrodon-prog/PhoneWatchControl](https://github.com/foxstrodon-prog/PhoneWatchControl)
 
 ---
 
-## 🚀 What's New in Version 0.0.1.007 (Build #7)
+## 🚀 What's New in Version 0.0.1.008 (Build #8)
 
-🎨 **Unified Brand Icon, Persistent Bidirectional Companion Link & Symmetric Tandem Bluetooth Bridge**
-- **Unified Mobile + Watch Adaptive Icon:** Replaced the stock bugdroid template with a custom dark obsidian/radar background, cyan-and-white pointer-link foreground strictly inside the Wear OS `[24, 84]` safe zone, monochrome layer, and matching notification icon.
-- **Resilient Bidirectional Companion Link (`WifiProtocol` v2):**
-  - Single authenticated TCP connection (`TCP 45820`) now operates full-duplex in both directions with live `TargetStatus` sync, one-tap **`[Approve <Peer>]` / `[Decline]`** pairing (no watch PIN typing required), `5s` `Ping`/`Pong` RTT (`ms`), `15s` `soTimeout` dead-link recovery, and `3s` auto-reconnect + Wear OS `TRANSPORT_WIFI` keep-alive.
-  - Added the **Link Readiness Card** (Battery Unrestricted, Notifications Allowed, Accessibility Control) with one-tap settings shortcuts.
-- **Symmetric Tandem Bluetooth Bridge (`Watch ↔ Phone ↔ BT TV`):**
-  - **Watch → Phone → BT TV** and **Phone → Watch → BT TV**: Bluetooth HID and Companion Link now run concurrently. Both devices co-control the connected Bluetooth TV/PC simultaneously via `TandemInputArbiter` (merging held buttons and 6KRO keys per origin) and automatically fall back to Local OS control the instant Bluetooth disconnects.
-  - Added US-QWERTY `HidAsciiKeymap` + serialized `12ms` `commitText` keystroke queuing so swipe typing and voice dictation work smoothly over Bluetooth TVs.
-- **Scoped Disconnects & Live Tandem HUD:**
-  - Lobby features a persistent **Companion Link Card** above the **Bluetooth Hosts List**; Pause Menu and persistent notification display live Tandem badges (`BT · TV + Watch Tandem` / `Tandem · TV via Watch`) and scoped **`Drop TV (Keep Companion Link)`**, **`Exit Pad (Keep Link Alive)`**, **`Drop Remote TV`**, and **`Disconnect All`** buttons.
+🧭 **Redesigned Main Lobby, Anti-Watch-Hijack Guard, Zero Screen Dimming & Round-Watch UI Polish**
+- **Bluetooth-First Main Page & 4-Group Settings:**
+  - **Bluetooth Mouse & Keyboard** is now front-and-center as the primary 1-tap hero card (with a 1-tap **Turn Off Bluetooth** action while active).
+  - **Wi-Fi Device Link & Simultaneous Control** stays collapsed on the main page until expanded or active, with diagnostics, **Link Readiness**, and phone-to-watch setup moved cleanly into the new 4-group **Settings** screen (**Trackpad & Scroll**, **Keyboard**, **Connections & Device Tools**, **Updates & About**).
+- **Anti-Watch-Hijack Guard & Watch Wi-Fi Guidance:**
+  - Turning on Bluetooth on your phone no longer gets hijacked by an incoming HID connection from a paired watch.
+  - On Wear OS watches using Wi-Fi Device Link, a compact watch-only tip recommends disconnecting Bluetooth from the paired phone for full-speed Wi-Fi, with a 1-tap **Bluetooth Settings** button.
+- **Normal Brightness Everywhere & Pure-Black Trackpad:**
+  - Removed all window brightness dimming and Lockscreen/AOD Sleep Trackpad overrides—every menu, keyboard, and lobby runs at normal system brightness, while the active control surface draws pure `#000000` pixels and releases keep-awake after your configured idle timeout.
+- **Round-Watch Dialogs & Button Fit:**
+  - Fixed clipped buttons, squeezed rows, and `AlertDialog` cropping on round watches with full-screen watch dialogs and vertically stacked action pairs.
 
 ---
 
 ## 📦 Recent Patch History
 
+### Version 0.0.1.007 (Build #7)
+- **Unified Brand Icon, Persistent Bidirectional Companion Link & Symmetric Tandem Bluetooth Bridge:** Added unified mobile/watch adaptive icon, full-duplex `TCP 45820` link with one-tap `[Approve]` pairing and RTT badge, symmetric `Watch ↔ Phone ↔ BT TV` simultaneous Tandem co-control (`TandemInputArbiter` + `HidAsciiKeymap`), Link Readiness card, and scoped disconnects.
+
 ### Version 0.0.1.006 (Build #6)
-- **Task-Swipe-Proof Wi-Fi Host, 2-Minute Sleep Default & Wireless Watch Installer:** Persisted Wi-Fi Host Mode across Recents swipes, added 5s/12s heartbeat auto-reconnect, lowered default idle sleep to 2 minutes without brightness flash, added Wear `TRANSPORT_WIFI` + Linked Devices deduplication, and added PC-free Wireless Debugging watch installation (`direct` flavor).
+- **Task-Swipe-Proof Wi-Fi Host, 2-Minute Idle Default & Wireless Watch Installer:** Persisted Wi-Fi Host Mode across Recents swipes, added heartbeat auto-reconnect, lowered default idle keep-awake timeout to 2 minutes, added Wear `TRANSPORT_WIFI` + Linked Devices deduplication, and added PC-free Wireless Debugging watch installation (`direct` flavor).
 
 ### Version 0.0.1.005 (Build #5)
-- **Idle-First Lobby, 10 Custom Keyboard Themes, IME Backspace Fix & Wi-Fi App Link:** Removed background Bluetooth auto-registration, added audio/peripheral filtering, remapped soft keyboard action to Backspace with a docked companion strip, added 10 custom keyboard themes + 0-nit Stealth Sleep, and introduced Android-to-Android Wi-Fi App Link.
-
-### Version 0.0.1.004 (Build #4)
-- **Dual-Repo Direct Auto-Updater & Hardened Watch Relay:** Added `ETag` conditional update checks (`HTTP 304`), `/releases` fallback, SHA-256 certificate verification before `PackageInstaller`, and an adaptive Patch Notes & Update Progress modal.
+- **Idle-First Lobby, 10 Custom Keyboard Themes, IME Backspace Fix & Wi-Fi App Link:** Removed background Bluetooth auto-registration, added audio/peripheral filtering, remapped soft keyboard action to Backspace with a docked companion strip, added 10 custom keyboard themes, and introduced Android-to-Android Wi-Fi App Link.
 
 ---
 
 ## 📲 Installation & Watch Setup
 
 ### Phone (`Pocket Control`)
-1. Download [PocketWristControl-direct-v0.0.1.007.apk](apk/PocketWristControl-direct-v0.0.1.007.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
+1. Download [PocketWristControl-direct-v0.0.1.008.apk](apk/PocketWristControl-direct-v0.0.1.008.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
 2. Allow **Install unknown apps** when prompted and install the APK.
-3. Future updates appear automatically on the home screen banner or under **Settings → Check for updates**.
+3. Future updates appear automatically on the home screen banner or under **Settings → Updates & About → Check for updates**.
 
 ### Watch (`Wrist Control` — PC-Free via Phone or Optional Computer ADB)
 1. Enable **Developer options → ADB debugging & Wireless debugging** on your Wear OS watch (on the same Wi-Fi network as your phone).
-2. Open **Pocket Control** on your phone and tap **Install to Watch (Wireless Debugging)** on the **Watch Install & Updates** card to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.007.apk`.)*
-3. For future updates, install the newer `direct` APK on your phone and tap **Send this app** on the **Watch Install & Updates** card.
+2. Open **Pocket Control** on your phone, open **⚙ Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.008.apk`.)*
+3. For future updates, install the newer `direct` APK on your phone and tap **Send this app** on the **Watch Install & Updates** card in Settings.
