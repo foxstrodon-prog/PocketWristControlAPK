@@ -2,12 +2,17 @@
 
 Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus a **bidirectional Wi-Fi Device Link & Symmetric Tandem Bluetooth Bridge**.
 
-- **Latest Android APK (`v0.0.1.010`):** [PocketWristControl-direct-v0.0.1.010.apk](apk/PocketWristControl-direct-v0.0.1.010.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
-- **Source Code Repository:** [foxstrodon-prog/PhoneWatchControl](https://github.com/foxstrodon-prog/PhoneWatchControl)
+- **Latest Android APK (`v0.0.1.011`):** [PocketWristControl-direct-v0.0.1.011.apk](apk/PocketWristControl-direct-v0.0.1.011.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
 
 ---
 
-## 🚀 What's New in Version 0.0.1.010 (Build #10)
+## 🚀 What's New in Version 0.0.1.011 (Build #11)
+
+- Added an in-app Patch Notes viewer in Settings with offline release history.
+- Added a full-screen Accessibility disclosure dialog before enabling touch control.
+- Added rotary scrolling support for Patch Notes on Wear OS watches.
+
+### Version 0.0.1.010 (Build #10)
 
 🎯 **Precision Companion Clicks, Many-to-One Multi-Device Control & Ergonomic Keyboard**
 - **Bluetooth-Grade Companion Pad Clicks & Zero-Offset Pointer:**
@@ -38,7 +43,7 @@ Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **w
 ## 📲 Installation & Watch Setup
 
 ### Phone (`Pocket Control`)
-1. Download [PocketWristControl-direct-v0.0.1.010.apk](apk/PocketWristControl-direct-v0.0.1.010.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
+1. Download [PocketWristControl-direct-v0.0.1.011.apk](apk/PocketWristControl-direct-v0.0.1.011.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
 2. Allow **Install unknown apps** when prompted and install the APK.
 3. Future updates appear automatically on the home screen banner or under **Settings → Updates & About → Check for updates**.
 
