@@ -2,11 +2,17 @@
 
 Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus a **bidirectional Wi-Fi Device Link & Symmetric Tandem Bluetooth Bridge**.
 
-- **Latest Android APK (`v0.0.1.011`):** [PocketWristControl-direct-v0.0.1.011.apk](apk/PocketWristControl-direct-v0.0.1.011.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
+- **Latest Android APK (`v0.0.1.012`):** [PocketWristControl-direct-v0.0.1.012.apk](apk/PocketWristControl-direct-v0.0.1.012.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
 
 ---
 
-## 🚀 What's New in Version 0.0.1.011 (Build #11)
+## 🚀 What's New in Version 0.0.1.012 (Build #12)
+
+- Optimized intro graphics and keyboard canvas rendering for smoother 60/120Hz responsiveness.
+- Improved Bluetooth HID lifecycle handling, wake-lock cleanup, and Wi-Fi Companion Link session reliability.
+- Refined settings synchronization, Compose lifecycle state stability, and unit test coverage across core services.
+
+### Version 0.0.1.011 (Build #11)
 
 - Added an in-app Patch Notes viewer in Settings with offline release history.
 - Added a full-screen Accessibility disclosure dialog before enabling touch control.
@@ -35,19 +41,16 @@ Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **w
 ### Version 0.0.1.008 (Build #8)
 - **Redesigned Main Lobby, Anti-Watch-Hijack Guard, Zero Screen Dimming & Round-Watch Polish:** Made Bluetooth HID the primary hero card, grouped Settings into 4 cards, blocked unsolicited watch BT hijacks on phones, removed screen brightness dimming overrides, and rebuilt dialogs for `145dp` round watches.
 
-### Version 0.0.1.007 (Build #7)
-- **Unified Brand Icon, Persistent Bidirectional Companion Link & Symmetric Tandem Bluetooth Bridge:** Added unified mobile/watch adaptive icon, full-duplex `TCP 45820` link with one-tap `[Approve]` pairing and RTT badge, symmetric `Watch ↔ Phone ↔ BT TV` simultaneous Tandem co-control (`TandemInputArbiter` + `HidAsciiKeymap`), Link Readiness card, and scoped disconnects.
-
 ---
 
 ## 📲 Installation & Watch Setup
 
 ### Phone (`Pocket Control`)
-1. Download [PocketWristControl-direct-v0.0.1.011.apk](apk/PocketWristControl-direct-v0.0.1.011.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
+1. Download [PocketWristControl-direct-v0.0.1.012.apk](apk/PocketWristControl-direct-v0.0.1.012.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
 2. Allow **Install unknown apps** when prompted and install the APK.
 3. Future updates appear automatically on the home screen banner or under **Settings → Updates & About → Check for updates**.
 
 ### Watch (`Wrist Control` — PC-Free via Phone or Optional Computer ADB)
 1. Enable **Developer options → ADB debugging & Wireless debugging** on your Wear OS watch (on the same Wi-Fi network as your phone).
-2. Open **Pocket Control** on your phone, open **Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.011.apk`.)*
+2. Open **Pocket Control** on your phone, open **Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.012.apk`.)*
 3. For future updates, install the newer `direct` APK on your phone and tap **Send this app** on the **Watch Install & Updates** card in Settings.
