@@ -2,11 +2,17 @@
 
 Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **watch** (*Wrist Control*) or **phone** (*Pocket Control*) into a standard Bluetooth **mouse, keyboard, and media remote**—plus a **bidirectional Wi-Fi Device Link & Symmetric Tandem Bluetooth Bridge**.
 
-- **Latest Android APK (`v0.0.1.014`):** [PocketWristControl-direct-v0.0.1.014.apk](apk/PocketWristControl-direct-v0.0.1.014.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
+- **Latest Android APK (`v0.0.1.015`):** [PocketWristControl-direct-v0.0.1.015.apk](apk/PocketWristControl-direct-v0.0.1.015.apk) · [**Download Latest Release**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest)
 
 ---
 
-## What's New in Version 0.0.1.014 (Build #14)
+## What's New in Version 0.0.1.015 (Build #15)
+
+- **Standalone Pill Main Menu & Unified Bullet-Pill UI:** Up to 8 pills on the Home menu with circular Bluetooth, Wi-Fi, and Settings badges, plus unified bullet-pill Settings and Companion menus.
+- **5+5 Bookmarks, 1-Tap BT Connect & Strict Zero-HID Lifecycle:** Up to 5 Bluetooth and 5 Wi-Fi bookmarks with collapsible recent devices, 1-tap Bluetooth pill connect, save-only Wi-Fi setup, and automatic disconnect outside Companion when persistent mode is off.
+- **Wear OS Quick-Connect Tile & Phone Launcher Widget:** Added a Wear OS quick-connect Tile and a phone launcher pill Widget with a 1/3-screen trackpad and instant soft keyboard.
+
+### Version 0.0.1.014 (Build #14)
 
 - Kept **Start Control** locked until system Bluetooth is confirmed on, ranked up to 3 primary suggestions ahead of **Other BT Devices (N)**, and added Bluetooth/Wi-Fi, mouse, and keyboard icons to device buttons across phone and watch layouts.
 - Un-nested linked Wi-Fi devices directly onto the Home screen, moved setup instructions into **Set Up Wi-Fi Link**, and added a bottom **Disconnect Phone Control** / **Disconnect Watch Control** action that cleanly releases the Bluetooth keyboard role so the phone soft keyboard stays available.
@@ -48,11 +54,11 @@ Welcome to **Pocket Control / Wrist Control**! One app that turns an Android **w
 ## Installation & Watch Setup
 
 ### Phone (`Pocket Control`)
-1. Download [PocketWristControl-direct-v0.0.1.014.apk](apk/PocketWristControl-direct-v0.0.1.014.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
+1. Download [PocketWristControl-direct-v0.0.1.015.apk](apk/PocketWristControl-direct-v0.0.1.015.apk) from [**Releases**](https://github.com/foxstrodon-prog/PocketWristControlAPK/releases/latest).
 2. Allow **Install unknown apps** when prompted and install the APK.
 3. Future updates appear automatically on the home screen banner or under **Settings → Updates & About → Check for updates**.
 
 ### Watch (`Wrist Control` — PC-Free via Phone or Optional Computer ADB)
 1. Enable **Developer options → ADB debugging & Wireless debugging** on your Wear OS watch (on the same Wi-Fi network as your phone).
-2. Open **Pocket Control** on your phone, open **Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.014.apk`.)*
+2. Open **Pocket Control** on your phone, open **Settings → Connections & Device Tools**, and tap **Install to Watch (Wireless Debugging)** to pair with the 6-digit PIN and install automatically—**no computer required**. *(Alternatively, install via `adb pair` / `adb connect` / `adb install -r PocketWristControl-direct-v0.0.1.015.apk`.)*
 3. For future updates, install the newer `direct` APK on your phone and tap **Send this app** on the **Watch Install & Updates** card in Settings.
